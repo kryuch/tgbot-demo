@@ -1,0 +1,43 @@
+<div class="icontent">
+    <table class="list">
+        <thead>
+        <tr id="header">
+            <th id="telegramId" class="table-alias"> Идентификатор</th>
+            <th id="username" class="table-alias"> Логин</th>
+            <th id="firstname" class="table-description"> Имя</th>
+            <th id="lastname" class="table-description"> Фамилия</th>
+            <th id="email" class="table-description">Почта</th>
+            <th id="organisation" class="table-description">Организация</th>
+            <th id="state" class="table-description">Статус</th>
+            <th id="permissions" class="table-description">Права</th>
+            <th id="createdAt" class="table-alias">Дата регистрации</th>
+            <th class="table-description">Управление</th>
+        </tr>
+        </thead>
+        <tbody>
+
+        <tr th:if="${items.empty}">
+            <td colspan="2"> Тут пусто</td>
+        </tr>
+
+        <th:block th:each="user, iStat : ${items.content}">
+            <tr>
+                <td><span th:text="${user.telegramId}"> Идентификатор </span></td>
+                <td><span th:text="${user.username}"> Логин </span></td>
+                <td><span th:text="${user.firstname}"> Имя </span></td>
+                <td><span th:text="${user.lastname}"> Фамилия </span></td>
+                <td><span th:text="${user.email}"> Почта </span></td>
+                <td><span th:text="${user.organisation}"> Организация </span></td>
+                <td><span th:text="${user.state.regValue}"> Статус </span></td>
+                <td><span th:text="${user.permissions}"> Права </span></td>
+                <td><span th:text="${#dates.format(user.createdAt, 'dd-MM-yyyy HH:mm')}"> Дата </span></td>
+                <td class="settingbuttons">
+                    <a class="btn-save" th:href="@{/user/edit/{id}(id=${user.id})}">Изменить</a>
+                <a class="btn-save" th:href="@{/user/{id}(id=${user.id})}">Просмотр</a>
+            </td>
+
+            </tr>
+        </th:block>
+        </tbody>
+    </table>
+</div>

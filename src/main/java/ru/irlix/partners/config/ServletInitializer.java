@@ -1,0 +1,16 @@
+package ru.irlix.partners.config;
+
+import org.springframework.boot.builder.SpringApplicationBuilder;
+import org.springframework.boot.web.servlet.support.SpringBootServletInitializer;
+import ru.irlix.partners.PartnersApplication;
+
+
+public class ServletInitializer extends SpringBootServletInitializer {
+
+    @Override
+    protected SpringApplicationBuilder configure(SpringApplicationBuilder application) {
+        return application.sources(PartnersApplication.class);
+    }
+
+
+}

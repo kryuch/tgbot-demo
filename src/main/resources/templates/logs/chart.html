@@ -1,0 +1,43 @@
+<div class="icontent">
+    <script th:src="@{/js/jquery.canvasjs.min.js}"></script>
+    <form action="#"
+          th:action="@{/logs/chart}"
+          th:object="${filter}"
+          class="edit-form form-horizontal"
+          method="post">
+        <div class="filtercontainer">
+            <div class="chartfilter" th:insert="logs/filter.html :: table"></div>
+        </div>
+        <div class="groupcontainer" id="groupcontainer">
+            <span>Группировка</span>
+            <select id="group" th:field="*{groupType}" name="group" class="3col active form-control">
+                <option th:each="group : ${groups}" th:value="${group}" th:text="${group.description}"></option>
+            </select>
+        </div>
+    </form>
+    <div id="chartContainer" style="height: 370px; width: 100%;"></div>
+    <script th:inline="javascript">
+        window.onload = function () {
+            var points = /*[[${values}]]*/ 'default';
+            var data = [];
+            for (var i = 0; i < points.length; i++) {
+                data.push({type: "line", showInLegend: true, legendText : points[i]["description"], dataPoints: points[i]["values"]});
+            }
+
+            var options = {
+                zoomEnabled: true,
+                animationEnabled: true,
+                data: data
+            };
+
+            $("#chartContainer").CanvasJSChart(options);
+        }
+
+        jQuery(document).ready(function() {
+            jQuery('#filtercontainericontent').prepend(jQuery('#filterparams'));
+            jQuery("#filtercontainericontent .colid").append(jQuery("#groupcontainer"));
+            jQuery("#filtercontainericontent .colid").css("width", "20%");
+            jQuery("#filtercontainericontent .col").css("width", "20%");
+        })
+    </script>
+</div>

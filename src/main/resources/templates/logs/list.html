@@ -1,0 +1,51 @@
+<div class="icontent">
+    <form action="#"
+          th:action="@{/logs/list}"
+          th:object="${filter}"
+          class="edit-form form-horizontal"
+          method="post">
+        <table class="list">
+            <thead>
+            <tr id="header">
+                <th class="table-alias">Id</th>
+                <th id="rate" class="table-alias"> Команда</th>
+                <th id="user" class="table-setting">Пользователь</th>
+                <th id="createdAt" class="table-alias">Дата</th>
+            </tr>
+            </thead>
+            <tbody>
+
+            <tr th:if="${items.empty}">
+                <td colspan="2"> Тут пусто</td>
+            </tr>
+
+            <th:block th:each="item, iter : ${items}">
+                <tr>
+                    <td><span th:text="${iter.index+1}">  </span></td>
+                    <td>
+                        <span th:text="${item.command}"> Команда </span>
+                    </td>
+                    <td>
+                        <a class="custom-link" th:href="@{https://t.me/__${item.user.username}__}">
+                            <span th:text="${item.user.name}"> Пользователь </span>
+                        </a>
+                    </td>
+                    <td><span th:text="${#dates.format(item.createdAt, 'dd-MM-yyyy HH:mm')}"> Дата </span></td>
+                </tr>
+            </th:block>
+            </tbody>
+        </table>
+        <div class="filtercontainer">
+            <div class="filtercontainerecontent" th:insert="logs/filter.html :: table"></div>
+        </div>
+    </form>
+
+
+    <script>
+        jQuery(document).ready(function () {
+            jQuery.each(jQuery(".filtercontainericontent tr"), function (k, v) {
+                jQuery("table.list tbody").prepend(v);
+            });
+        })
+    </script>
+</div>

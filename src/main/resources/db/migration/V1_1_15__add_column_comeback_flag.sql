@@ -1,0 +1,1 @@
+ALTER TABLE users ADD COLUMN comeback_flag BOOLEAN DEFAULT TRUE;

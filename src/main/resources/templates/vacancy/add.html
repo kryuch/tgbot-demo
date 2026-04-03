@@ -1,0 +1,64 @@
+<div id="directionForm">
+    <link th:href="@{/css/page.css}" rel="stylesheet"/>
+    <form action="#"
+          th:action="@{/vacancy/add}" th:object="${vacancy}"
+          class="edit-form form-horizontal createform"
+          method="post">
+        <table>
+            <tr>
+                <td>
+                    <label for="title">Заголовок</label>
+                </td>
+                <td>
+                    <input type="text" th:field="*{title}" id="title" placeholder="Название заголовка">
+                    <span th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></span>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <label for="technology">Технологии</label>
+                </td>
+                <td>
+                    <input class = "technology" list="technologyList" th:field="*{technology.name}" id="technology" placeholder="Название технологии">
+                    <datalist id="technologyList">
+                        <option th:each="tech : ${technologyList}" th:value="${tech.name}" th:text="${tech.name}"></option>
+                    </datalist>
+                    <span th:if="${#fields.hasErrors('technology')}" th:errors="*{technology.name}"></span>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <label for="text">Описание</label>
+                </td>
+                <td>
+                    <textarea class = "forText" th:field="*{text}" id="text" placeholder="Напишите описание" />
+                    <span th:if="${#fields.hasErrors('text')}" th:errors="*{text}"></span>
+                </td>
+            </tr>
+            <tr class="actual">
+                <td>
+                    <label for="text">Актуальность</label>
+                </td>
+                <td>
+                    <input th:field="*{actual}" id="actual" type="checkbox" placeholder="actual" />
+                    <span th:if="${#fields.hasErrors('actual')}" th:errors="*{actual}"></span>
+                </td>
+            </tr>
+            <tr>
+                <td></td>
+                <td>
+                    <button id="submitvacancy" class="save" type="submit">Сохранить</button>
+                </td>
+            </tr>
+        </table>
+    </form>
+    <script>
+        jQuery(document).ready(function() {
+            jQuery("#submitvacancy").click(function () {
+                jQuery("#submitvacancy").hide();
+                jQuery("img.loading").show();
+                jQuery("#actual").attr("checked", "checked");
+            })
+        })
+        </script>
+</div>

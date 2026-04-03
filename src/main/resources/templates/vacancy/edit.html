@@ -1,0 +1,54 @@
+<div id="directionForm">
+    <div class="page-title">Вакансия</div>
+    <form action="#"
+          th:action="@{/vacancy/update/{id}(id=${item.id})}"
+          th:object="${item}"
+          class="edit-form form-horizontal"
+          method="post">
+        <table>
+            <tr>
+                <td>
+                    <label for="title">Заголовок</label>
+                </td>
+                <td>
+                    <input type="text" th:field="*{title}" id="title" placeholder="title">
+                    <span th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></span>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <label for="technology">Технологии</label>
+                </td>
+                <td>
+                    <input type="text" th:field="*{technology.name}" id="technology" placeholder="technology">
+                    <span th:if="${#fields.hasErrors('technology')}" th:errors="*{technology.name}"></span>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <label for="text">Описание</label>
+                </td>
+                <td>
+                    <textarea th:field="*{text}" id="text" placeholder="text" />
+                    <span th:if="${#fields.hasErrors('text')}" th:errors="*{text}"></span>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <label for="text">Актуальность</label>
+                </td>
+                <td>
+                    <input th:field="*{actual}" id="actual" type="checkbox" placeholder="actual" />
+                    <span th:if="${#fields.hasErrors('actual')}" th:errors="*{actual}"></span>
+                </td>
+            </tr>
+        </table>
+       <div class="btn-container">
+           <button class="save" type="submit">Сохранить</button>
+           <form th:method="GET" th:action="@{/vacancy/list}">
+               <input class="btn-back" type="submit" value="Назад"/>
+           </form>
+       </div>
+
+    </form>
+</div>

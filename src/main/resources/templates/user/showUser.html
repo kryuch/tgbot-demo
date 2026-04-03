@@ -1,0 +1,69 @@
+<div id="directionForm">
+    <form action="#"
+          th:action="@{/user/{id}(id=${user.id})}"
+          th:object="${user}"
+          class="edit-form form-horizontal"
+          method="post">
+        <table>
+            <tr>
+                <td>
+                    <label for="firstname">Имя</label>
+                </td>
+                <td>
+                    <input th:field="*{firstname}" id="firstname" readonly>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <label for="lastname">Фамилия</label>
+                </td>
+                <td>
+                    <input th:field="*{lastname}" id="lastname" readonly>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <label for="username">Логин</label>
+                </td>
+                <td>
+                    <input th:field="*{username}" id="username" readonly>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <label for="email">Почта</label>
+                </td>
+                <td>
+                    <input th:field="*{email}" id="email" readonly>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <label for="permissions">Права</label>
+                </td>
+                <td>
+                    <input th:field="*{permissions}" id="permissions" readonly>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <label for="organisation">Организация</label>
+                </td>
+                <td>
+                    <input th:field="*{organisation}" id="organisation" readonly >
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <label for="state">Статус</label>
+                </td>
+                <td>
+                    <input th:field="*{state.id}" id="state" readonly >
+                </td>
+            </tr>
+        </table>
+    </form>
+    <form th:action="@{/user/list}" method="GET">
+        <input class = 'btn-allUsers' type="submit" value="Все пользователи">
+    </form>
+</div>

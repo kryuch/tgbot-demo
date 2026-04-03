@@ -1,0 +1,41 @@
+<div class="icontent">
+    <select name="filter">
+        <option value="актуально">актуально</option>
+        <option value="не актуально">не актуально</option>
+    </select>
+    <table class="list">
+        <thead>
+        <tr id="header">
+            <th></th>
+            <th id="title" class="table-alias"> Заголовок</th>
+            <th id="technology" class="table-description"> Технологии</th>
+            <th class="table-setting">Управление</th>
+        </tr>
+        </thead>
+        <tbody>
+
+        <tr th:if="${items.empty}">
+            <td colspan="2"> Тут пусто</td>
+        </tr>
+
+        <th:block th:each="item, iter : ${items}">
+            <tr th:classappend="${item.actual} ? actualvacancy : notactualvacancy">
+                <td rowspan="2"><span th:text="${iter.index+1}"> Id </span></td>
+                <td><span th:text="${item.title}"> Заголовок </span></td>
+                <td><span th:text="${item.technology.name}"> Технологии </span></td>
+                <td class="settingbuttons">
+                    <a class="btn-save" th:href="@{/vacancy/edit/{id}(id=${item.id})}">Изменить</a>
+                    <!-- IF CUSTOMER IS ANONYMOUS -->
+                    <a th:if="${item.actual}" class="btn-remove" th:href="@{/vacancy/delete/{id}(id=${item.id})}">Удалить</a>
+                    <!-- ELSE -->
+                    <a th:unless="${item.actual}" class="btn-restore" th:href="@{/vacancy/restore/{id}(id=${item.id})}">Восстановить</a>
+                </td>
+            </tr>
+            <tr th:classappend="${item.actual} ? actualvacancy : notactualvacancy">
+                <td colspan="4" class="text-comment"><span th:text="${item.text}">Текст</span></td>
+            </tr>
+        </th:block>
+        </tbody>
+    </table>
+    <a class="save" type="submit" th:href="@{/vacancy/add}">Добавить</a>
+</div>

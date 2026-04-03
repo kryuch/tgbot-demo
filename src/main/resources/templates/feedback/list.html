@@ -1,0 +1,29 @@
+<div class="icontent">
+    <table class="list">
+        <thead>
+        <tr id="header">
+            <th class="table-alias"></th>
+            <th id="user" class="table-alias">Пользователь</th>
+            <th id="text" class="table-description">Текст</th>
+        </tr>
+        </thead>
+        <tbody>
+
+        <tr th:if="${items.empty}">
+            <td colspan="2"> Тут пусто</td>
+        </tr>
+
+        <th:block th:each="item, iter : ${items}">
+            <tr>
+                <td><span th:text="${iter.index+1}"> </span></td>
+                <td>
+                    <a class="custom-link" th:href="@{/user/{id}(id=${item.user.id})}">
+                        <span th:text="${item.user.name}"> Пользователь </span>
+                    </a>
+                </td>
+                <td><span th:text="${item.text}"> Текст </span></td>
+            </tr>
+        </th:block>
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,1 @@
+alter table news add column title varchar(255)

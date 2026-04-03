@@ -1,0 +1,33 @@
+<div id="directionForm">
+    <form action="#"
+          th:action="@{/news/add}" th:object="${news}"
+          class="edit-form form-horizontal"
+          method="post">
+        <table>
+            <tr>
+                <td>
+                    <label for="title">Заголовок</label>
+                </td>
+                <td>
+                    <input type="text" th:field="*{title}" id="title" placeholder="title">
+                    <span th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></span>
+                </td>
+           </tr>
+            <tr>
+                <td>
+                    <label for="text">Описание</label>
+                </td>
+                <td>
+                    <textarea th:field="*{text}" id="text" placeholder="text" />
+                    <span th:if="${#fields.hasErrors('text')}" th:errors="*{text}"></span>
+                </td>
+            </tr>
+            <tr>
+                <td></td>
+                <td>
+                    <button class="save" type="submit">Сохранить</button>
+                </td>
+            </tr>
+        </table>
+    </form>
+</div>

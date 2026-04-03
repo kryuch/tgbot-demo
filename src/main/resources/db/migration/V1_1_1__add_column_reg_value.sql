@@ -1,0 +1,1 @@
+alter table state add column reg_value varchar(255)

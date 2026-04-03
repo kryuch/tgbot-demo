@@ -1,0 +1,45 @@
+<div class="icontent">
+    <table class="list">
+        <thead>
+        <tr id="header">
+            <th class="table-alias">Id</th>
+            <th id="rate" class="table-alias"> Ставка</th>
+            <th id="vacancy" class="table-description"> Вакансия</th>
+            <th id="user"  class="table-setting">Пользователь</th>
+            <th id="createdAt" class="table-alias">Дата</th>
+            <th class="table-setting">CV</th>
+        </tr>
+        </thead>
+        <tbody>
+
+        <tr th:if="${items.empty}">
+            <td colspan="2"> Тут пусто</td>
+        </tr>
+
+        <th:block th:each="item, iter : ${items}">
+            <tr>
+                <td><span th:text="${iter.index+1}">  </span></td>
+                <td><span th:text="${item.rate}"> Ставка </span></td>
+                <td>
+                    <a class="custom-link" th:href="@{/vacancy/edit/{id}(id=${item.vacancy.id})}">
+                        <span th:text="${item.vacancy.title}"> Вакансия </span>
+                    </a>
+                </td>
+                <td>
+                    <a class="custom-link" th:href="@{https://t.me/__${item.user.username}__}">
+                        <span th:text="${item.user.name}"> Пользователь </span>
+                    </a>
+                </td>
+                <td><span th:text="${#dates.format(item.createdAt, 'dd-MM-yyyy HH:mm')}"> Дата </span></td>
+                <td class="settingbuttons">
+                    <a class="custom-link" th:href="@{__${item.cvUrl}__}" download="">
+                        <!-- <a class="custom-link" href="https://tonuz.net/uploads/music/2023/11/AIGEL_Pyyala.mp3" download="">-->
+                        <span class="fal fa-download"></span>Скачать
+                    </a>
+<!--                    <span th:text="${item.user.name}"> CV пользователя </span>-->
+                </td>
+            </tr>
+        </th:block>
+        </tbody>
+    </table>
+</div>

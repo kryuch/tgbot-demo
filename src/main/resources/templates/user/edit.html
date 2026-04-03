@@ -1,0 +1,81 @@
+<div id="directionForm">
+    <form action="#"
+          th:action="@{/user/update/{id}(id=${user.id})}"
+          th:object="${user}"
+          class="edit-form form-horizontal"
+          method="post">
+        <table>
+            <tr>
+                <td>
+                    <label for="firstname">Имя</label>
+                </td>
+                <td>
+                    <input type="text" th:field="*{firstname}" id="firstname" placeholder="title">
+                    <span th:if="${#fields.hasErrors('firstname')}" th:errors="*{firstname}"></span>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <label for="lastname">Фамилия</label>
+                </td>
+                <td>
+                    <input type="text" th:field="*{lastname}" id="lastname" placeholder="lastname">
+                    <span th:if="${#fields.hasErrors('lastname')}" th:errors="*{lastname}"></span>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <label for="username">Логин</label>
+                </td>
+                <td>
+                    <input type="text" th:field="*{username}" id="username" placeholder="username">
+                    <span th:if="${#fields.hasErrors('username')}" th:errors="*{username}"></span>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <label for="email">Почта</label>
+                </td>
+                <td>
+                    <input type="text" th:field="*{email}" id="email" placeholder="email">
+                    <span th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <label for="permissions">Права</label>
+                </td>
+                <td>
+                    <input type="text" th:field="*{permissions}" id="permissions" placeholder="permissions">
+                    <span th:if="${#fields.hasErrors('permissions')}" th:errors="*{permissions}"></span>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <label for="organisation">Организация</label>
+                </td>
+                <td>
+                    <input type="text" th:field="*{organisation}" id="organisation" placeholder="organisation">
+                    <span th:if="${#fields.hasErrors('organisation')}" th:errors="*{organisation}"></span>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <label for="state">Статус</label>
+                </td>
+                <td>
+                    <select th:field="*{state.id}" id="state">
+                        <option th:each="state : ${states}" th:value="${state.id}" th:text="${state.regValue}"></option>
+                    </select>
+                    <span th:if="${#fields.hasErrors('state')}" th:errors="*{state}"></span>
+                </td>
+            </tr>
+        </table>
+        <div class="btn-container">
+            <button class="save" type="submit">Сохранить</button>
+            <form th:method="GET" th:action="@{/user/list}">
+                <input class="btn-back" type="submit" value="Назад"/>
+            </form>
+        </div>
+    </form>
+</div>

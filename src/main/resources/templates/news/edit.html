@@ -1,0 +1,43 @@
+<div id="directionForm">
+    <form action="#"
+          th:action="@{/news/update/{id}(id=${item.id})}"
+          th:object="${item}"
+          class="edit-form form-horizontal"
+          method="post">
+        <table>
+            <tr>
+                <td>
+                    <label for="title">Заголовок</label>
+                </td>
+                <td>
+                    <input type="text" th:field="*{title}" id="title" placeholder="title">
+                    <span th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></span>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <label for="text">Описание</label>
+                </td>
+                <td>
+                    <textarea th:field="*{text}" id="text" placeholder="text" />
+                    <span th:if="${#fields.hasErrors('text')}" th:errors="*{text}"></span>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <label for="text">Актуальность</label>
+                </td>
+                <td>
+                    <input type="checkbox" th:field="*{actual}" id="actual" />
+                    <span th:if="${#fields.hasErrors('actual')}" th:errors="*{actual}"></span>
+                </td>
+            </tr>
+        </table>
+        <div class="btn-container">
+            <button class="save" type="submit">Сохранить</button>
+            <form th:method="GET" th:action="@{/news/list}">
+                <input class="btn-back" type="submit" value="Назад"/>
+            </form>
+        </div>
+    </form>
+</div>

@@ -1,0 +1,1 @@
+alter table state add column param varchar(255)

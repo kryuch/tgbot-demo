@@ -1,0 +1,64 @@
+<table class="filtercontainericontent" id="filtercontainericontent">
+    <tr class="filter">
+        <th colspan="4">
+            <button class="save" id="filter" type="submit">Фильтровать</button>
+
+            <script>
+                jQuery(document).ready(function () {
+                    jQuery("#startDate").datepicker({dateFormat: 'yy-mm-dd'});
+                    jQuery("#finishDate").datepicker({dateFormat: 'yy-mm-dd'});
+
+                    jQuery.each(jQuery("#filterparams select#commands option"), function (k, v) {
+                        jQuery(v).html(jQuery(v).attr("value") + " (" + jQuery(v).html() + ")");
+                    })
+
+                    jQuery('select[multiple]#users').multiselect({
+                        columns: 3,
+                        search: true,
+                        selectAll: true,
+                        texts: {
+                            placeholder: 'Пользователи',
+                            search: 'Пользователи'
+                        }
+                    });
+
+                    jQuery('select[multiple]#commands').multiselect({
+                        columns: 1,
+                        search: true,
+                        selectAll: true,
+                        texts: {
+                            placeholder: 'Команды',
+                            search: 'Команды'
+                        }
+                    });
+                })
+            </script>
+        </th>
+    </tr>
+    <tr class="filter" id="filterparams">
+        <td class="colid"></td>
+        <td class="col">
+            <select id="commands" th:field="*{commands}" name="commands[]" multiple="multiple"
+                    class="1col active form-control">
+                <option th:each="command : ${commands}" th:value="${command}" th:text="${command.description}"></option>
+            </select>
+        </td>
+        <td class="col">
+            <select id="users" th:field="*{users}" name="users[]" multiple="multiple" class="3col active form-control">
+                <option th:each="user : ${users}" th:value="${user.id}" th:text="${user.name}"></option>
+            </select>
+        </td>
+        <td class="coldate">
+            <div class="startdate dateperiod">
+                <span>Начало</span>
+                <input id="startDate" th:field="*{startDate}" type="text" class="datepicker form-control"
+                       placeholder="Дата начала"/>
+            </div>
+            <div class="startdate dateperiod">
+                <span>Конец</span>
+                <input id="finishDate" th:field="*{finishDate}" type="text" class="datepicker form-control"
+                       placeholder="Дата конца"/>
+            </div>
+        </td>
+    </tr>
+</table>
